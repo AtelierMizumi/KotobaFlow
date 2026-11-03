@@ -1,5 +1,11 @@
 # KotobaFlow 言葉フロー
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black.svg?logo=next.js)](https://nextjs.org/)
+[![STT](https://img.shields.io/badge/STT-Faster--Whisper-orange.svg)](https://github.com/SYSTRAN/faster-whisper)
+[![NLP](https://img.shields.io/badge/NLP-SudachiPy-brightgreen.svg)](https://github.com/WorksApplications/SudachiPy)
+[![Docker](https://img.shields.io/badge/Orchestration-Docker%20Compose-2496ED.svg?logo=docker)](https://www.docker.com/)
+
 > Multimodal AI system for learning Japanese through video — powered by Docker, Next.js, and Faster-Whisper.
 
 ## Architecture
