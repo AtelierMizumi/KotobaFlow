@@ -1,14 +1,33 @@
 # KotobaFlow 言葉フロー
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Next.js](https://img.shields.io/badge/Next.js-14-black.svg?logo=next.js)](https://nextjs.org/)
-[![STT](https://img.shields.io/badge/STT-Faster--Whisper-orange.svg)](https://github.com/SYSTRAN/faster-whisper)
-[![NLP](https://img.shields.io/badge/NLP-SudachiPy-brightgreen.svg)](https://github.com/WorksApplications/SudachiPy)
-[![Docker](https://img.shields.io/badge/Orchestration-Docker%20Compose-2496ED.svg?logo=docker)](https://www.docker.com/)
+Learn Japanese from videos you want to watch. Paste a YouTube link or upload a file, and KotobaFlow transcribes it, splits it into words, and lets you look each one up as the subtitles play. Everything runs on your own computer.
 
-> Multimodal AI system for learning Japanese through video — powered by Docker, Next.js, and Faster-Whisper.
+- **Subtitles that follow the voice,** with a transcript beside the video
+- **Click a word** to see its dictionary form and meaning (JMDict)
+- **A library** of the videos you have already processed
+- **Works without a GPU.** An NVIDIA card makes transcription faster
 
-## Architecture
+## Quick start
+
+You need Docker with Compose. The first start downloads a speech model, so it takes a while.
+
+```bash
+git clone https://github.com/AtelierMizumi/KotobaFlow.git
+cd KotobaFlow
+cp .env.example .env
+./scripts/setup.sh              # dictionary and data files, once
+docker compose up -d --build
+```
+
+Open <http://localhost:3000>.
+
+With an NVIDIA GPU and `nvidia-container-toolkit`:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+```
+
+## How it fits together
 
 ```text
 ┌────────────────────────────────────────────────────────┐
@@ -38,35 +57,6 @@
                       └────────────────┘
 ```
 
-## Quick Start
-
-### 1. Clone and Setup
-```bash
-git clone https://github.com/your-user/KotobaFlow.git
-cd KotobaFlow
-
-# Configure environment
-cp .env.example .env
-```
-
-### 2. Build and Run (CPU Mode)
-By default, the application runs on CPU. This is suitable if you don't have an NVIDIA GPU.
-
-```bash
-docker compose up -d --build
-```
-
-### 3. Build and Run (GPU Mode - Recommended)
-If you have an NVIDIA GPU and `nvidia-container-toolkit` installed, you can leverage hardware acceleration for Faster-Whisper to transcribe videos up to 10x faster.
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
-```
-
-### 4. Access the Application
-- **Web App:** Open `http://localhost:3000` in your browser.
-- **API Gateway:** `http://localhost:8000` (Routes all API calls to the backend).
-
 ## Services
 
 | Service | Port | Description |
@@ -89,7 +79,7 @@ npm run dev
 
 ## Tech Stack
 
-- **Frontend:** Next.js 14 / React 18 / TypeScript / Tailwind CSS
+- **Frontend:** Next.js 16 / TypeScript / Tailwind CSS
 - **Local Database:** IndexedDB (idb) for sub-millisecond dictionary lookups
 - **API Gateway:** NGINX
 - **STT Engine:** Faster-Whisper (CTranslate2) with GPU acceleration
